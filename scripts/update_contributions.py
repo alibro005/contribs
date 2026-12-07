@@ -1,16 +1,15 @@
-
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 USERNAME = "alibro005"
-MAX_PAGES = 3
-MAX_REPOS = 40
+MAX_PAGES = 10
 
 API = "https://api.github.com"
-TOKEN = os.environ["GITHUB_TOKEN"]
+TOKEN = os.environ.get("GITHUB_TOKEN")
 
 EXTRA_EXCLUDED_OWNERS = []
 
@@ -25,11 +24,28 @@ def gh(endpoint):
         },
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read())
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read())
+
+    except urllib.error.HTTPError as error:
+        details = error.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"GitHub API error ({error.code}): {details}"
+        ) from error
+
+    except urllib.error.URLError as error:
+        raise RuntimeError(
+            f"Could not connect to GitHub API: {error}"
+        ) from error
 
 
 def main():
+    if not TOKEN:
+        raise RuntimeError("GITHUB_TOKEN environment variable is missing.")
+
+    print(f"Fetching GitHub profile for {USERNAME}...")
+
     user = gh(f"/users/{USERNAME}")
 
     excluded = " ".join(
@@ -37,20 +53,30 @@ def main():
         for owner in [USERNAME, *EXTRA_EXCLUDED_OWNERS]
     )
 
-    query = urllib.parse.quote(
-        f"author:{USERNAME} type:pr is:merged is:public {excluded}"
+    query = (
+        f"author:{USERNAME} "
+        f"type:pr is:merged is:public {excluded}"
     )
 
     prs = []
 
-    for page in range(1, MAX_PAGES + 1):
-        endpoint = (
-            f"/search/issues?q={query}"
-            f"&sort=updated&order=desc&per_page=100&page={page}"
-        )
+    print("Fetching merged public pull requests...")
 
-        items = gh(endpoint)["items"]
+    for page in range(1, MAX_PAGES + 1):
+        params = urllib.parse.urlencode({
+            "q": query,
+            "sort": "updated",
+            "order": "desc",
+            "per_page": 100,
+            "page": page,
+        })
+
+        result = gh(f"/search/issues?{params}")
+        items = result["items"]
+
         prs.extend(items)
+
+        print(f"Page {page}: fetched {len(items)} PRs")
 
         if len(items) < 100:
             break
@@ -75,23 +101,20 @@ def main():
             "title": pr["title"],
             "url": pr["html_url"],
             "number": pr["number"],
-            "merged": (
-                pr.get("pull_request", {}).get("merged_at")
-                or pr["closed_at"]
-            ),
+            "merged": pr["closed_at"],
         })
 
     project_list = list(projects.values())
 
     for project in project_list:
         project["prs"].sort(
-            key=lambda pr: pr["merged"],
+            key=lambda pr: pr["merged"] or "",
             reverse=True,
         )
 
-    total_stars = 0
+    print(f"Fetching metadata for {len(project_list)} repositories...")
 
-    for project in project_list[:MAX_REPOS]:
+    for index, project in enumerate(project_list, start=1):
         try:
             repo = gh(f"/repos/{project['full']}")
 
@@ -99,10 +122,19 @@ def main():
             project["lang"] = repo["language"]
             project["desc"] = repo["description"]
 
-            total_stars += repo["stargazers_count"]
+            print(
+                f"[{index}/{len(project_list)}] "
+                f"Fetched {project['full']}"
+            )
 
-        except Exception as error:
-            print(f"Could not fetch {project['full']}: {error}")
+        except RuntimeError as error:
+            print(f"Warning: {error}")
+            print(f"Could not fetch {project['full']}")
+
+    total_stars = sum(
+        project["stars"] or 0
+        for project in project_list
+    )
 
     data = {
         "profile": {
@@ -128,7 +160,11 @@ def main():
         encoding="utf-8",
     )
 
-    print(f"Updated {len(prs)} PRs across {len(project_list)} repositories.")
+    print("\nContribution data updated successfully.")
+    print(f"Total PRs: {len(prs)}")
+    print(f"Total repositories: {len(project_list)}")
+    print(f"Total stars: {total_stars}")
+    print(f"Output: {output}")
 
 
 if __name__ == "__main__":
