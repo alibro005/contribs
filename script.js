@@ -1,20 +1,14 @@
-//  Configuration
-
-const USERNAME = "alibro005";
-
-const EXTRA_EXCLUDED_OWNERS = [];
-
-// 100 PRs per page
-const MAX_PAGES = 3;
-
-//   GitHub API
-const API = "https://api.github.com";
+// Configuration
+const DATA_URL = "./data/contributions.json";
 
 const $ = (selector) => document.querySelector(selector);
 
 const MIN_LOADER_TIME = 500;
 const loaderStartedAt = performance.now();
 
+let projects = [];
+
+// Loading
 function hidePageLoader() {
   const elapsed = performance.now() - loaderStartedAt;
   const remaining = Math.max(0, MIN_LOADER_TIME - elapsed);
@@ -22,7 +16,7 @@ function hidePageLoader() {
   setTimeout(() => {
     document.body.classList.remove("is-loading");
 
-    const loader = document.querySelector("#page-loader");
+    const loader = $("#page-loader");
 
     if (loader) {
       loader.hidden = true;
@@ -31,6 +25,7 @@ function hidePageLoader() {
   }, remaining);
 }
 
+// HTML escaping
 const esc = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -44,71 +39,31 @@ const esc = (value) =>
       })[char],
   );
 
+// Merge icon
 const MERGE_ICON = `
-<svg
-  viewBox="0 0 16 16"
-  aria-hidden="true"
->
+<svg viewBox="0 0 16 16" aria-hidden="true">
   <path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/>
 </svg>
 `;
 
-let projects = [];
-
-async function gh(url) {
-  const key = "gh:" + url;
-  const now = Date.now();
-
-  try {
-    const cached = JSON.parse(localStorage.getItem(key) || "null");
-
-    // 1 hour cache
-    if (cached && now - cached.t < 3600e3) {
-      return cached.d;
-    }
-  } catch {
-    // Ignore invalid cache
-  }
-
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-    },
-  });
-
-  if (!response.ok) {
-    const error = new Error("GitHub API " + response.status);
-
-    error.status = response.status;
-
-    throw error;
-  }
-
-  const data = await response.json();
-
-  try {
-    localStorage.setItem(
-      key,
-      JSON.stringify({
-        t: now,
-        d: data,
-      }),
-    );
-  } catch {
-    // Ignore localStorage errors
-  }
-
-  return data;
-}
-
+// Date formatting
 function fmtDate(iso) {
-  return new Date(iso).toLocaleDateString(undefined, {
+  if (!iso) return "Unknown date";
+
+  const date = new Date(iso);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Unknown date";
+  }
+
+  return date.toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
 }
 
+// Theme
 const themeToggle = $("#theme-toggle");
 const themeIcon = $("#theme-icon");
 
@@ -127,7 +82,9 @@ function setTheme(theme) {
       isDark ? "Switch to light mode" : "Switch to dark mode",
     );
 
-    themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.title = isDark
+      ? "Switch to light mode"
+      : "Switch to dark mode";
   }
 }
 
@@ -139,11 +96,17 @@ try {
   // Storage may be unavailable.
 }
 
-setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark");
+setTheme(
+  savedTheme === "light" || savedTheme === "dark"
+    ? savedTheme
+    : "dark",
+);
 
 themeToggle?.addEventListener("click", () => {
   const currentTheme = document.documentElement.dataset.theme;
-  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+  const nextTheme =
+    currentTheme === "dark" ? "light" : "dark";
 
   setTheme(nextTheme);
 
@@ -154,22 +117,38 @@ themeToggle?.addEventListener("click", () => {
   }
 });
 
+// Load contribution data
 async function load() {
-  if (USERNAME === "YOUR_GITHUB_USERNAME") {
-    $("#list").innerHTML = `
-      <div class="state">
-        Open <b>script.js</b> and set
-        <b>USERNAME</b> to your GitHub username.
-      </div>
-    `;
-
-    return;
-  }
-
   try {
-    const user = await gh(`${API}/users/${USERNAME}`);
+    const response = await fetch(DATA_URL);
 
-    $("#avatar").src = user.avatar_url;
+    if (!response.ok) {
+      throw new Error(
+        `Could not load contributions.json (${response.status})`,
+      );
+    }
+
+    const data = await response.json();
+
+    if (
+      !data.profile ||
+      !data.profile.login ||
+      !Array.isArray(data.projects) ||
+      data.projects.some(
+        (project) =>
+          typeof project.full !== "string" ||
+          !Array.isArray(project.prs),
+      )
+    ) {
+      throw new Error("Invalid contribution data format");
+    }
+
+    const user = data.profile;
+
+    projects = data.projects;
+
+    // Profile
+    $("#avatar").src = user.avatar_url || "";
 
     $("#name").textContent = user.name || user.login;
 
@@ -179,97 +158,51 @@ async function load() {
 
     $("#profile").href = user.html_url;
 
-    document.title = `${user.name || user.login} · Open source contributions`;
+    document.title =
+      `${user.name || user.login} · Open source contributions`;
 
-    const excluded = [USERNAME, ...EXTRA_EXCLUDED_OWNERS]
-      .map((owner) => `-user:${owner}`)
-      .join(" ");
+    // Statistics
+    const stats = data.stats || {};
 
-    const query = encodeURIComponent(
-      `author:${USERNAME} type:pr is:merged is:public ${excluded}`,
-    );
-
-    let prs = [];
-
-    for (let page = 1; page <= MAX_PAGES; page++) {
-      const data = await gh(
-        `${API}/search/issues?q=${query}&sort=updated&order=desc&per_page=100&page=${page}`,
+    $("#s-prs").textContent =
+      stats.total_prs ?? projects.reduce(
+        (total, project) => total + project.prs.length,
+        0,
       );
 
-      prs.push(...data.items);
+    $("#s-repos").textContent =
+      stats.total_repositories ?? projects.length;
 
-      if (data.items.length < 100) {
-        break;
-      }
-    }
-
-    const map = new Map();
-
-    for (const pr of prs) {
-      const full = pr.repository_url.replace(API + "/repos/", "");
-
-      if (!map.has(full)) {
-        map.set(full, {
-          full,
-          prs: [],
-        });
-      }
-
-      map.get(full).prs.push({
-        title: pr.title,
-        url: pr.html_url,
-        number: pr.number,
-        merged: (pr.pull_request && pr.pull_request.merged_at) || pr.closed_at,
-      });
-    }
-
-    projects = [...map.values()];
-
-    projects.forEach((project) => {
-      project.prs.sort((a, b) => new Date(b.merged) - new Date(a.merged));
-    });
-
-    $("#s-prs").textContent = prs.length;
-
-    $("#s-repos").textContent = projects.length;
+    $("#s-stars").textContent =
+      (stats.total_stars ?? projects.reduce(
+        (total, project) => total + (project.stars || 0),
+        0,
+      )).toLocaleString();
 
     $("#project-count").textContent =
       `${projects.length} project${projects.length === 1 ? "" : "s"}`;
 
-    await Promise.allSettled(
-      projects.slice(0, 40).map(async (project) => {
-        const repo = await gh(`${API}/repos/${project.full}`);
-
-        project.stars = repo.stargazers_count;
-
-        project.lang = repo.language;
-
-        project.desc = repo.description;
-      }),
-    );
-
-    $("#s-stars").textContent = projects
-      .reduce((total, project) => total + (project.stars || 0), 0)
-      .toLocaleString();
-
+    // Render
     render();
+
     hidePageLoader();
+
   } catch (error) {
-    const limited = error.status === 403 || error.status === 429;
+    console.error("Contribution loading error:", error);
 
     $("#list").innerHTML = `
       <div class="state">
-        ${
-          limited
-            ? "GitHub's rate limit was reached. Wait a few minutes and reload."
-            : `Couldn't load data from GitHub (${esc(error.message)}). Check that the username is correct.`
-        }
+        ${esc(error.message)}
+        <br>
+        Please try again later.
       </div>
     `;
+
     hidePageLoader();
   }
 }
 
+// Render projects
 function render() {
   const term = $("#q").value.trim().toLowerCase();
 
@@ -289,16 +222,21 @@ function render() {
     .filter((project) => project.prs.length);
 
   const sorters = {
-    recent: (a, b) => new Date(b.prs[0].merged) - new Date(a.prs[0].merged),
+    recent: (a, b) =>
+      new Date(b.prs[0].merged) -
+      new Date(a.prs[0].merged),
 
-    stars: (a, b) => (b.stars || 0) - (a.stars || 0),
+    stars: (a, b) =>
+      (b.stars || 0) - (a.stars || 0),
 
-    count: (a, b) => b.prs.length - a.prs.length,
+    count: (a, b) =>
+      b.prs.length - a.prs.length,
 
-    name: (a, b) => a.full.localeCompare(b.full),
+    name: (a, b) =>
+      a.full.localeCompare(b.full),
   };
 
-  items.sort(sorters[sort]);
+  items.sort(sorters[sort] || sorters.recent);
 
   if (!items.length) {
     $("#list").innerHTML = `
@@ -314,99 +252,104 @@ function render() {
   $("#list").innerHTML = items
     .map(
       (project) => `
-          <section class="project">
+        <section class="project">
 
-            <div class="ph">
+          <div class="ph">
 
-              <div class="ph-top">
+            <div class="ph-top">
 
-                <a
-                  class="pname"
-                  href="https://github.com/${esc(project.full)}"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  ${esc(project.full)}
-                </a>
+              <a
+                class="pname"
+                href="https://github.com/${esc(project.full)}"
+                target="_blank"
+                rel="noopener"
+              >
+                ${esc(project.full)}
+              </a>
 
-                <div class="meta">
+              <div class="meta">
 
-                  ${project.lang ? `<span>${esc(project.lang)}</span>` : ""}
+                ${
+                  project.lang
+                    ? `<span>${esc(project.lang)}</span>`
+                    : ""
+                }
 
-                  ${
-                    project.stars != null
-                      ? `
-                        <span>
-                          <span class="star">★</span>
-                          ${project.stars.toLocaleString()}
-                        </span>
-                      `
-                      : ""
-                  }
+                ${
+                  project.stars != null
+                    ? `
+                      <span>
+                        <span class="star">★</span>
+                        ${project.stars.toLocaleString()}
+                      </span>
+                    `
+                    : ""
+                }
 
-                  <span>
-                    ${project.prs.length}
-                    merged
-                  </span>
-
-                </div>
+                <span>
+                  ${project.prs.length}
+                  merged
+                </span>
 
               </div>
 
-              ${
-                project.desc
-                  ? `
-                    <p class="desc">
-                      ${esc(project.desc)}
-                    </p>
-                  `
-                  : ""
-              }
-
             </div>
 
+            ${
+              project.desc
+                ? `
+                  <p class="desc">
+                    ${esc(project.desc)}
+                  </p>
+                `
+                : ""
+            }
 
-            ${project.prs
-              .map(
-                (pr) => `
-                  <div class="pr">
+          </div>
 
-                    <span class="ico">
-                      ${MERGE_ICON}
-                    </span>
+          ${project.prs
+            .map(
+              (pr) => `
+                <div class="pr">
 
-                    <div>
+                  <span class="ico">
+                    ${MERGE_ICON}
+                  </span>
 
-                      <a
-                        class="pr-title"
-                        href="${esc(pr.url)}"
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        ${esc(pr.title)}
-                      </a>
+                  <div>
 
-                      <div class="pr-meta">
-                        #${pr.number}
-                        · merged on
-                        ${fmtDate(pr.merged)}
-                      </div>
+                    <a
+                      class="pr-title"
+                      href="${esc(pr.url)}"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      ${esc(pr.title)}
+                    </a>
 
+                    <div class="pr-meta">
+                      #${pr.number}
+                      · merged on
+                      ${fmtDate(pr.merged)}
                     </div>
 
                   </div>
-                `,
-              )
-              .join("")}
 
-          </section>
-        `,
+                </div>
+              `,
+            )
+            .join("")}
+
+        </section>
+      `,
     )
     .join("");
 }
 
+// Search and sorting
 $("#q").addEventListener("input", render);
 
 $("#sort").addEventListener("change", render);
 
+// Initialize
 load();
