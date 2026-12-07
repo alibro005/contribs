@@ -7,6 +7,7 @@ from pathlib import Path
 
 USERNAME = "alibro005"
 MAX_PAGES = 10
+MAX_REPOS = 40
 
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN")
@@ -30,6 +31,17 @@ def gh(endpoint):
 
     except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
+        if error.code == 429 or (
+            error.code == 403
+            and (
+                "rate limit" in details.lower()
+                or error.headers.get("X-RateLimit-Remaining") == "0"
+            )
+        ):
+            raise RuntimeError(
+                f"GitHub API rate limit exceeded ({error.code}): {details}"
+            ) from error
+
         raise RuntimeError(
             f"GitHub API error ({error.code}): {details}"
         ) from error
@@ -112,9 +124,13 @@ def main():
             reverse=True,
         )
 
-    print(f"Fetching metadata for {len(project_list)} repositories...")
+    metadata_projects = project_list[:MAX_REPOS]
+    print(
+        f"Fetching metadata for {len(metadata_projects)} of "
+        f"{len(project_list)} repositories (limit: {MAX_REPOS})..."
+    )
 
-    for index, project in enumerate(project_list, start=1):
+    for index, project in enumerate(metadata_projects, start=1):
         try:
             repo = gh(f"/repos/{project['full']}")
 
@@ -123,11 +139,14 @@ def main():
             project["desc"] = repo["description"]
 
             print(
-                f"[{index}/{len(project_list)}] "
+                f"[{index}/{len(metadata_projects)}] "
                 f"Fetched {project['full']}"
             )
 
         except RuntimeError as error:
+            if "rate limit" in str(error).lower():
+                raise
+
             print(f"Warning: {error}")
             print(f"Could not fetch {project['full']}")
 
