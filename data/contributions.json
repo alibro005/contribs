@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 14,
     "total_repositories": 6,
-    "total_stars": 20709
+    "total_stars": 20721
   },
   "projects": [
     {
@@ -42,7 +42,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8551,
+      "stars": 8561,
       "lang": "Python",
       "desc": "Codebase intelligence for AI and humans: code health scores, auto-generated docs, git analytics, dead code detection, and architectural decisions via MCP."
     },
@@ -88,7 +88,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 11974,
+      "stars": 11976,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
