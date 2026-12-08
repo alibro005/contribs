@@ -1,16 +1,148 @@
-
 {
   "profile": {
     "login": "alibro005",
     "name": "Muhammad Ali Siddiqui",
-    "avatar_url": "",
+    "avatar_url": "https://avatars.githubusercontent.com/u/195623281?v=4",
     "html_url": "https://github.com/alibro005",
-    "bio": ""
+    "bio": "CS' 28 | Python | Data Enthusiast"
   },
   "stats": {
-    "total_prs": 0,
-    "total_repositories": 0,
-    "total_stars": 0
+    "total_prs": 14,
+    "total_repositories": 6,
+    "total_stars": 20709
   },
-  "projects": []
+  "projects": [
+    {
+      "full": "FreshCode-Org/freshdata",
+      "prs": [
+        {
+          "title": "fix: prevent data loss during currency parsing",
+          "url": "https://github.com/FreshCode-Org/freshdata/pull/538",
+          "number": 538,
+          "merged": "2026-11-30T10:13:49Z"
+        },
+        {
+          "title": "fix: handle zero-column DuckDB sources",
+          "url": "https://github.com/FreshCode-Org/freshdata/pull/493",
+          "number": 493,
+          "merged": "2026-09-20T18:44:19Z"
+        }
+      ],
+      "stars": 6,
+      "lang": "Python",
+      "desc": "Automated, explainable data cleaning for pandas and Polars, repair messy tabular data safely and see exactly what changed."
+    },
+    {
+      "full": "repowise-dev/repowise",
+      "prs": [
+        {
+          "title": "fix: clarify missing per-test coverage wording",
+          "url": "https://github.com/repowise-dev/repowise/pull/6056",
+          "number": 6056,
+          "merged": "2026-11-21T11:08:16Z"
+        }
+      ],
+      "stars": 8551,
+      "lang": "Python",
+      "desc": "Codebase intelligence for AI and humans: code health scores, auto-generated docs, git analytics, dead code detection, and architectural decisions via MCP."
+    },
+    {
+      "full": "soft-track/soft-track",
+      "prs": [
+        {
+          "title": "feat: add ticket deletion",
+          "url": "https://github.com/soft-track/soft-track/pull/362",
+          "number": 362,
+          "merged": "2026-10-13T11:18:08Z"
+        },
+        {
+          "title": "feat: suggest similar tickets when creating",
+          "url": "https://github.com/soft-track/soft-track/pull/209",
+          "number": 209,
+          "merged": "2026-10-06T22:30:29Z"
+        },
+        {
+          "title": "fix: improve avatar accessibility",
+          "url": "https://github.com/soft-track/soft-track/pull/108",
+          "number": 108,
+          "merged": "2026-09-09T10:47:47Z"
+        }
+      ],
+      "stars": 15,
+      "lang": "TypeScript",
+      "desc": "An open-source, self-hostable issue tracker inspired by Linear. FastAPI + React monorepo."
+    },
+    {
+      "full": "fivetran/great_expectations",
+      "prs": [
+        {
+          "title": "[BUGFIX] Support regex Expectations on ClickHouse",
+          "url": "https://github.com/fivetran/great_expectations/pull/12222",
+          "number": 12222,
+          "merged": "2026-09-23T13:47:59Z"
+        },
+        {
+          "title": "[BUGFIX] Skip test_spark_test_connection when PySpark is installed",
+          "url": "https://github.com/fivetran/great_expectations/pull/12199",
+          "number": 12199,
+          "merged": "2026-09-17T09:51:55Z"
+        }
+      ],
+      "stars": 11974,
+      "lang": "Python",
+      "desc": "Always know what to expect from your data."
+    },
+    {
+      "full": "OpenOnyx/OpenOnyx",
+      "prs": [
+        {
+          "title": "fix: secure plugin marketplace README handling",
+          "url": "https://github.com/OpenOnyx/OpenOnyx/pull/128",
+          "number": 128,
+          "merged": "2026-09-13T17:28:36Z"
+        },
+        {
+          "title": "Show recent vaults on Welcome Screen with one-click open",
+          "url": "https://github.com/OpenOnyx/OpenOnyx/pull/113",
+          "number": 113,
+          "merged": "2026-08-26T15:58:18Z"
+        },
+        {
+          "title": "fix: render Mermaid diagrams in markdown preview",
+          "url": "https://github.com/OpenOnyx/OpenOnyx/pull/95",
+          "number": 95,
+          "merged": "2026-08-21T17:29:47Z"
+        }
+      ],
+      "stars": 150,
+      "lang": "TypeScript",
+      "desc": "OpenOnyx is an open-source organization dedicated to building state-of-the-art knowledge tools centered around user privacy, local file ownership, and modern AI intelligence."
+    },
+    {
+      "full": "ObaidBuilds/AI-HRMS",
+      "prs": [
+        {
+          "title": "Fix ESLint errors across client codebase (216 -> 0)",
+          "url": "https://github.com/ObaidBuilds/AI-HRMS/pull/23",
+          "number": 23,
+          "merged": "2026-09-13T09:52:51Z"
+        },
+        {
+          "title": "fix: replace expired domain with Netlify URL",
+          "url": "https://github.com/ObaidBuilds/AI-HRMS/pull/22",
+          "number": 22,
+          "merged": "2026-08-08T09:49:59Z"
+        },
+        {
+          "title": "docs: fix logo rendering issue",
+          "url": "https://github.com/ObaidBuilds/AI-HRMS/pull/21",
+          "number": 21,
+          "merged": "2026-08-08T07:50:06Z"
+        }
+      ],
+      "stars": 13,
+      "lang": "JavaScript",
+      "desc": "( FYP ) AI-Driven HRMS is a streamlined system that automates key HR functions like employee management, attendance, and leave evaluation. Powered by AI, it offers intelligent chatbot, substitute scheduling and mood analysis, enhancing efficiency and decision-making."
+    }
+  ]
 }
