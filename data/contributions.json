@@ -7,11 +7,31 @@
     "bio": "CS' 28 | Python | Data Enthusiast"
   },
   "stats": {
-    "total_prs": 14,
+    "total_prs": 15,
     "total_repositories": 6,
-    "total_stars": 20721
+    "total_stars": 20725
   },
   "projects": [
+    {
+      "full": "repowise-dev/repowise",
+      "prs": [
+        {
+          "title": "fix: correct inferred workload class in profile header",
+          "url": "https://github.com/repowise-dev/repowise/pull/7070",
+          "number": 7070,
+          "merged": "2026-12-09T04:29:14Z"
+        },
+        {
+          "title": "fix: clarify missing per-test coverage wording",
+          "url": "https://github.com/repowise-dev/repowise/pull/6056",
+          "number": 6056,
+          "merged": "2026-11-21T11:08:16Z"
+        }
+      ],
+      "stars": 8564,
+      "lang": "Python",
+      "desc": "Codebase intelligence for AI and humans: code health scores, auto-generated docs, git analytics, dead code detection, and architectural decisions via MCP."
+    },
     {
       "full": "FreshCode-Org/freshdata",
       "prs": [
@@ -30,21 +50,7 @@
       ],
       "stars": 6,
       "lang": "Python",
-      "desc": "Automated, explainable data cleaning for pandas and Polars, repair messy tabular data safely and see exactly what changed."
-    },
-    {
-      "full": "repowise-dev/repowise",
-      "prs": [
-        {
-          "title": "fix: clarify missing per-test coverage wording",
-          "url": "https://github.com/repowise-dev/repowise/pull/6056",
-          "number": 6056,
-          "merged": "2026-11-21T11:08:16Z"
-        }
-      ],
-      "stars": 8561,
-      "lang": "Python",
-      "desc": "Codebase intelligence for AI and humans: code health scores, auto-generated docs, git analytics, dead code detection, and architectural decisions via MCP."
+      "desc": "Dry-run data repair plans for Polars and pandas—compiled into native expressions without silent mutations."
     },
     {
       "full": "soft-track/soft-track",
@@ -68,7 +74,7 @@
           "merged": "2026-09-09T10:47:47Z"
         }
       ],
-      "stars": 15,
+      "stars": 16,
       "lang": "TypeScript",
       "desc": "An open-source, self-hostable issue tracker inspired by Linear. FastAPI + React monorepo."
     },
