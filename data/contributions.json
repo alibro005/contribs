@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 15,
     "total_repositories": 6,
-    "total_stars": 20732
+    "total_stars": 20742
   },
   "projects": [
     {
@@ -28,9 +28,9 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8572,
+      "stars": 8578,
       "lang": "Python",
-      "desc": "Codebase intelligence for AI and humans: code health scores, auto-generated docs, git analytics, dead code detection, and architectural decisions via MCP."
+      "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
     },
     {
       "full": "FreshCode-Org/freshdata",
@@ -50,7 +50,7 @@
       ],
       "stars": 6,
       "lang": "Python",
-      "desc": "Dry-run data repair plans for Polars and pandas—compiled into native expressions without silent mutations."
+      "desc": "Dry-run data repair plans for Polars and pandas, compiled into native expressions without silent mutations."
     },
     {
       "full": "soft-track/soft-track",
@@ -94,7 +94,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 11975,
+      "stars": 11979,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
