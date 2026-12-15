@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 15,
     "total_repositories": 6,
-    "total_stars": 20773
+    "total_stars": 20782
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8600,
+      "stars": 8608,
       "lang": "Python",
       "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
     },
@@ -74,7 +74,7 @@
           "merged": "2026-09-09T10:47:47Z"
         }
       ],
-      "stars": 16,
+      "stars": 17,
       "lang": "TypeScript",
       "desc": "An open-source, self-hostable issue tracker inspired by Linear. FastAPI + React monorepo."
     },
