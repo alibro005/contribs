@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 15,
     "total_repositories": 6,
-    "total_stars": 20834
+    "total_stars": 20835
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8653,
+      "stars": 8655,
       "lang": "Python",
       "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
     },
@@ -94,7 +94,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 11996,
+      "stars": 11995,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
@@ -125,23 +125,23 @@
       "desc": "OpenOnyx is an open-source organization dedicated to building state-of-the-art knowledge tools centered around user privacy, local file ownership, and modern AI intelligence."
     },
     {
-      "full": "ObaidBuilds/hrms",
+      "full": "zyrqx/hrms",
       "prs": [
         {
           "title": "Fix ESLint errors across client codebase (216 -> 0)",
-          "url": "https://github.com/ObaidBuilds/hrms/pull/23",
+          "url": "https://github.com/zyrqx/hrms/pull/23",
           "number": 23,
           "merged": "2026-09-13T09:52:51Z"
         },
         {
           "title": "fix: replace expired domain with Netlify URL",
-          "url": "https://github.com/ObaidBuilds/hrms/pull/22",
+          "url": "https://github.com/zyrqx/hrms/pull/22",
           "number": 22,
           "merged": "2026-08-08T09:49:59Z"
         },
         {
           "title": "docs: fix logo rendering issue",
-          "url": "https://github.com/ObaidBuilds/hrms/pull/21",
+          "url": "https://github.com/zyrqx/hrms/pull/21",
           "number": 21,
           "merged": "2026-08-08T07:50:06Z"
         }
