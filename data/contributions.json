@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 15,
     "total_repositories": 6,
-    "total_stars": 20866
+    "total_stars": 20868
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8675,
+      "stars": 8676,
       "lang": "Python",
       "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
     },
@@ -120,7 +120,7 @@
           "merged": "2026-08-21T17:29:47Z"
         }
       ],
-      "stars": 149,
+      "stars": 150,
       "lang": "TypeScript",
       "desc": "OpenOnyx is an open-source organization dedicated to building state-of-the-art knowledge tools centered around user privacy, local file ownership, and modern AI intelligence."
     },
