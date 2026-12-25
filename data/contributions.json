@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 12,
     "total_repositories": 5,
-    "total_stars": 20876
+    "total_stars": 20878
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8691,
+      "stars": 8693,
       "lang": "Python",
       "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
     },
