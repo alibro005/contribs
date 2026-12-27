@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 12,
     "total_repositories": 5,
-    "total_stars": 20880
+    "total_stars": 20881
   },
   "projects": [
     {
@@ -28,9 +28,9 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8696,
+      "stars": 8698,
       "lang": "Python",
-      "desc": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function."
+      "desc": "More than a code graph - an open source index that joins your code to its past bugs, related changes, team decisions and production errors. For Claude Code, Codex, Cursor and any MCP client. Runs locally."
     },
     {
       "full": "FreshCode-Org/freshdata",
@@ -94,7 +94,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 12010,
+      "stars": 12009,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
