@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 12,
     "total_repositories": 5,
-    "total_stars": 20897
+    "total_stars": 20903
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8712,
+      "stars": 8715,
       "lang": "Python",
       "desc": "More than a code graph - an open source index that joins your code to its past bugs, related changes, team decisions and production errors. For Claude Code, Codex, Cursor and any MCP client. Runs locally."
     },
@@ -94,7 +94,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 12011,
+      "stars": 12013,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
@@ -120,7 +120,7 @@
           "merged": "2026-08-21T17:29:47Z"
         }
       ],
-      "stars": 151,
+      "stars": 152,
       "lang": "TypeScript",
       "desc": "OpenOnyx is an open-source organization dedicated to building state-of-the-art knowledge tools centered around user privacy, local file ownership, and modern AI intelligence."
     }
