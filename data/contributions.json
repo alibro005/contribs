@@ -7,14 +7,20 @@
     "bio": "CS' 28 | Python | Data Enthusiast"
   },
   "stats": {
-    "total_prs": 13,
+    "total_prs": 14,
     "total_repositories": 6,
-    "total_stars": 21084
+    "total_stars": 21085
   },
   "projects": [
     {
       "full": "imagine-art/CreativeWorkshop-for-Agents",
       "prs": [
+        {
+          "title": "fix(cli): name unknown media types in search",
+          "url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/1283",
+          "number": 1283,
+          "merged": "2027-01-01T07:57:22Z"
+        },
         {
           "title": "fix(executor): close all sessions when one fails",
           "url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/817",
@@ -22,7 +28,7 @@
           "merged": "2026-12-30T13:08:56Z"
         }
       ],
-      "stars": 161,
+      "stars": 162,
       "lang": "Python",
       "desc": "Creative tools for Claude and AI agents: a free, offline MCP server for image and video editing, background removal, audio, PDF, SVG, 3D and fonts."
     },
