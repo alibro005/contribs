@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 14,
     "total_repositories": 6,
-    "total_stars": 21085
+    "total_stars": 21096
   },
   "projects": [
     {
@@ -28,7 +28,7 @@
           "merged": "2026-12-30T13:08:56Z"
         }
       ],
-      "stars": 162,
+      "stars": 165,
       "lang": "Python",
       "desc": "Creative tools for Claude and AI agents: a free, offline MCP server for image and video editing, background removal, audio, PDF, SVG, 3D and fonts."
     },
@@ -48,7 +48,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8731,
+      "stars": 8739,
       "lang": "Python",
       "desc": "More than a code graph - an open source index that joins your code to its past bugs, related changes, team decisions and production errors. For Claude Code, Codex, Cursor and any MCP client. Runs locally."
     },
