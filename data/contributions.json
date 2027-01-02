@@ -9,7 +9,7 @@
   "stats": {
     "total_prs": 14,
     "total_repositories": 6,
-    "total_stars": 21096
+    "total_stars": 21099
   },
   "projects": [
     {
@@ -48,7 +48,7 @@
           "merged": "2026-11-21T11:08:16Z"
         }
       ],
-      "stars": 8739,
+      "stars": 8741,
       "lang": "Python",
       "desc": "More than a code graph - an open source index that joins your code to its past bugs, related changes, team decisions and production errors. For Claude Code, Codex, Cursor and any MCP client. Runs locally."
     },
@@ -114,7 +114,7 @@
           "merged": "2026-09-17T09:51:55Z"
         }
       ],
-      "stars": 12014,
+      "stars": 12015,
       "lang": "Python",
       "desc": "Always know what to expect from your data."
     },
