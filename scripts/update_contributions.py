@@ -1,3 +1,4 @@
+import http.client
 import json
 import os
 import urllib.error
@@ -11,6 +12,9 @@ MAX_REPOS = 40
 
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN")
+ACHIEVEMENT_API = (
+    "https://oss.imagine.art/api/certificate/IA-2026-T50-1706E172"
+)
 
 EXTRA_EXCLUDED_OWNERS = []
 
@@ -50,6 +54,49 @@ def gh(endpoint):
         raise RuntimeError(
             f"Could not connect to GitHub API: {error}"
         ) from error
+
+
+def update_achievement():
+    request = urllib.request.Request(
+        ACHIEVEMENT_API,
+        headers={"Accept": "application/json"},
+    )
+    output = Path("data/achievements.json")
+
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if not 200 <= response.status < 300:
+                raise RuntimeError(
+                    f"ImagineArt API returned HTTP {response.status}"
+                )
+
+            achievement = json.loads(response.read())
+
+    except (
+        OSError,
+        TimeoutError,
+        urllib.error.URLError,
+        http.client.HTTPException,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        RuntimeError,
+    ) as error:
+        print(f"Warning: Could not fetch achievement data: {error}")
+        return
+
+    if not isinstance(achievement, dict) or achievement.get("valid") is not True:
+        print("Warning: ImagineArt API returned invalid achievement data.")
+        return
+
+    content = json.dumps(achievement, indent=2, ensure_ascii=False) + "\n"
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    if output.exists() and output.read_text(encoding="utf-8") == content:
+        print("Achievement data is unchanged.")
+        return
+
+    output.write_text(content, encoding="utf-8")
+    print(f"Achievement data updated: {output}")
 
 
 def main():
@@ -184,6 +231,8 @@ def main():
     print(f"Total repositories: {len(project_list)}")
     print(f"Total stars: {total_stars}")
     print(f"Output: {output}")
+
+    update_achievement()
 
 
 if __name__ == "__main__":

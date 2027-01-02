@@ -246,6 +246,63 @@ h2 {
     serif;
 }
 
+h3 {
+  margin: 0;
+  font:
+    400 24px / 1.2 "Instrument Serif",
+    Georgia,
+    serif;
+}
+
+.achievement {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.achievement-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.achievement-heading > div > p:last-child {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.achievement-heading > a {
+  flex: none;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.achievement-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 14px 0 0;
+}
+
+.achievement-details > div {
+  min-width: 76px;
+}
+
+.achievement-details dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.achievement-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
 .project-count {
   color: var(--muted);
   font-size: 13px;
@@ -555,6 +612,11 @@ body.is-loading .wrap {
 
   .section-header {
     align-items: start;
+  }
+
+  .achievement-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .header-actions {

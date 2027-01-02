@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "certificate_id": "IA-2026-T50-1706E172",
+  "issued_at": "2026-12-29",
+  "issuer": "ImagineArt Open Source (VYRO AI)",
+  "github": "alibro005",
+  "display_name": "Muhammad Ali Siddiqui",
+  "tier": "Top 50 Founding Builder",
+  "live_rank": 45,
+  "best_rank": 36,
+  "score": 700,
+  "merged_prs": 2,
+  "commits": 2,
+  "verify_url": "https://oss.imagine.art/cert/IA-2026-T50-1706E172"
+}

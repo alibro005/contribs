@@ -1,5 +1,6 @@
 // Configuration
 const DATA_URL = "./data/contributions.json";
+const ACHIEVEMENTS_URL = "./data/achievements.json";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -61,6 +62,83 @@ function fmtDate(iso) {
     month: "short",
     day: "numeric",
   });
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== "oss.imagine.art"
+    ) {
+      return null;
+    }
+
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+// Load achievement data independently from contributions.
+async function loadAchievement() {
+  try {
+    const response = await fetch(ACHIEVEMENTS_URL);
+
+    if (!response.ok) {
+      throw new Error(
+        `Could not load achievements.json (${response.status})`,
+      );
+    }
+
+    const achievement = await response.json();
+
+    if (!achievement || achievement.valid !== true) {
+      throw new Error("Invalid achievement data format");
+    }
+
+    const fields = [
+      ["Issued", achievement.issued_at],
+      ["Live rank", achievement.live_rank],
+      ["Best rank", achievement.best_rank],
+      ["Score", achievement.score],
+      ["Merged PRs", achievement.merged_prs],
+    ].filter(([, value]) => value != null);
+
+    const verifyUrl = safeHttpsUrl(achievement.verify_url);
+    const card = $("#achievement");
+
+    card.innerHTML = `
+      <div class="achievement-heading">
+        <div>
+          <p class="eyebrow">ACHIEVEMENT</p>
+          <h3>${esc(achievement.tier || achievement.display_name || "")}</h3>
+          ${achievement.issuer ? `<p>${esc(achievement.issuer)}</p>` : ""}
+        </div>
+        ${
+          verifyUrl
+            ? `<a href="${esc(verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify certificate</a>`
+            : ""
+        }
+      </div>
+      <dl class="achievement-details">
+        ${fields
+          .map(
+            ([label, value]) => `
+              <div>
+                <dt>${esc(label)}</dt>
+                <dd>${esc(value)}</dd>
+              </div>
+            `,
+          )
+          .join("")}
+      </dl>
+    `;
+    card.hidden = false;
+  } catch (error) {
+    console.error("Achievement loading error:", error);
+  }
 }
 
 // Theme
@@ -352,4 +430,5 @@ $("#q").addEventListener("input", render);
 $("#sort").addEventListener("change", render);
 
 // Initialize
+loadAchievement();
 load();
